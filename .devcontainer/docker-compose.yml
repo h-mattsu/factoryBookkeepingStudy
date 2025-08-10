@@ -9,26 +9,8 @@ services:
       - ./../:/workspaces/factoryBookkeepingStudy:cached
     ports:
       - "8080:8080"
-    environment:
-      # データベース設定
-      DB_HOST: postgres
-      DB_PORT: 5432
-      DB_NAME: factory_bookkeeping
-      DB_USER: factory_user
-      DB_PASSWORD: factory_password
-      
-      # Redis設定
-      REDIS_URL: redis://redis:6379
-      
-      # アプリケーション設定
-      APP_ENV: development
-      APP_PORT: 8080
-      
-      # Auth0設定（環境変数から取得）
-      AUTH0_DOMAIN: ${AUTH0_DOMAIN:-}
-      AUTH0_CLIENT_ID: ${AUTH0_CLIENT_ID:-}
-      AUTH0_CLIENT_SECRET: ${AUTH0_CLIENT_SECRET:-}
-      AUTH0_AUDIENCE: ${AUTH0_AUDIENCE:-}
+    env_file:
+      - ../.env
     depends_on:
       - postgres
       - redis
