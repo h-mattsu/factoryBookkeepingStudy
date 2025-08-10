@@ -1,0 +1,38 @@
+{
+	"name": "Go & PostgreSQL",
+	"dockerComposeFile": "docker-compose.yml",
+	"service": "backend",
+	"workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+
+	// 必要なセットアップは postCreateCommand で実施（Dockerfile 不要）
+	"postCreateCommand": "bash -lc 'set -euo pipefail && export DEBIAN_FRONTEND=noninteractive && sudo apt-get update && sudo apt-get install -y --no-install-recommends ca-certificates curl git build-essential pkg-config libssl-dev unzip && if [ ! -d \"$HOME/.nvm\" ]; then curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash; fi && export NVM_DIR=\"$HOME/.nvm\" && [ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && nvm install --lts && nvm use --lts && npm install -g @angular/cli json-server && cd /workspaces/${localWorkspaceFolderBasename} && go mod download'",
+
+	"forwardPorts": [8080, 5432, 6379],
+
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"golang.go",
+				"ms-vscode.vscode-json",
+				"esbenp.prettier-vscode",
+				"bradlc.vscode-tailwindcss",
+				"ms-vscode.vscode-typescript-next",
+				"ms-vscode-remote.remote-containers"
+			]
+		}
+	},
+	"features": {
+		"ghcr.io/devcontainers/features/node:1": {}
+	},
+
+	// dev 用環境変数（compose と重複しても可）
+	"containerEnv": {
+		"APP_ENV": "development",
+		"DB_HOST": "postgres",
+		"DB_PORT": "5432",
+		"DB_NAME": "factory_bookkeeping",
+		"DB_USER": "factory_user",
+		"DB_PASSWORD": "factory_password",
+		"REDIS_URL": "redis://redis:6379"
+	}
+}

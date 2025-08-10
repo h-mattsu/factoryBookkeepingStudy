@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  # Development container
+  backend:
+    image: mcr.microsoft.com/devcontainers/go:1-1.23-bookworm
+    container_name: factory-devcontainer
+    volumes:
+      - ./../:/workspaces/factoryBookkeepingStudy:cached
+    ports:
+      - "8080:8080"
+    environment:
+      # データベース設定
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: factory_bookkeeping
+      DB_USER: factory_user
+      DB_PASSWORD: factory_password
+      
+      # Redis設定
+      REDIS_URL: redis://redis:6379
+      
+      # アプリケーション設定
+      APP_ENV: development
+      APP_PORT: 8080
+      
+      # Auth0設定（環境変数から取得）
+      AUTH0_DOMAIN: ${AUTH0_DOMAIN:-}
+      AUTH0_CLIENT_ID: ${AUTH0_CLIENT_ID:-}
+      AUTH0_CLIENT_SECRET: ${AUTH0_CLIENT_SECRET:-}
+      AUTH0_AUDIENCE: ${AUTH0_AUDIENCE:-}
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - factory-network
+    command: sleep infinity
+
+  # PostgreSQL データベース
+  postgres:
+    image: postgres:15-alpine
+    container_name: factory-postgres
+    environment:
+      POSTGRES_DB: factory_bookkeeping
+      POSTGRES_USER: factory_user
+      POSTGRES_PASSWORD: factory_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    networks:
+      - factory-network
+
+  # Redis キャッシュ
+  redis:
+    image: redis:7-alpine
+    container_name: factory-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - factory-network
+
+volumes:
+  postgres_data:
+  redis_data:
+  go-mod-cache:
+  node-modules:
+
+networks:
+  factory-network:
+    driver: bridge
