@@ -68,7 +68,7 @@ func Load() *Config {
 	}
 
 	// CORS設定（カンマ区切りの文字列から配列に変換）
-	config.CORSAllowedOrigins = parseStringSlice(getEnv("CORS_ALLOWED_ORIGINS", "http://localhost:3000"))
+	config.CORSAllowedOrigins = parseStringSlice(getEnv("CORS_ALLOWED_ORIGINS", "http://localhost:4200"))
 	config.CORSAllowedMethods = parseStringSlice(getEnv("CORS_ALLOWED_METHODS", "GET,POST,PUT,DELETE,OPTIONS"))
 	config.CORSAllowedHeaders = parseStringSlice(getEnv("CORS_ALLOWED_HEADERS", "Origin,Content-Type,Accept,Authorization"))
 
@@ -104,7 +104,7 @@ func parseStringSlice(value string) []string {
 	if value == "" {
 		return []string{}
 	}
-	
+
 	var result []string
 	for _, item := range strings.Split(value, ",") {
 		if trimmed := strings.TrimSpace(item); trimmed != "" {

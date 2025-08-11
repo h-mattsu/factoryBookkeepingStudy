@@ -1,7 +1,7 @@
 package middleware
 
 import (
-	"time"
+	"fmt"
 
 	"factory-bookkeeping/infrastructure/config"
 
@@ -10,12 +10,7 @@ import (
 )
 
 func NewCORSMiddleware(config *config.Config) gin.HandlerFunc {
-	return cors.New(cors.Config{
-		AllowOrigins:     config.CORSAllowedOrigins,
-		AllowMethods:     config.CORSAllowedMethods,
-		AllowHeaders:     config.CORSAllowedHeaders,
-		ExposeHeaders:    []string{"Content-Length"},
-		AllowCredentials: true,
-		MaxAge:           12 * time.Hour,
-	})
+	// まず最もシンプルなDefault設定を試す
+	fmt.Printf("Using CORS Default configuration for development\n")
+	return cors.Default()
 }

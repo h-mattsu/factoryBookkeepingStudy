@@ -38,8 +38,12 @@ func main() {
 	if cfg.AppEnv == "production" {
 		gin.SetMode(gin.ReleaseMode)
 	}
-	
-	router := gin.Default()
+
+	router := gin.New()
+
+	// 手動でLogger and Recoveryミドルウェア追加
+	router.Use(gin.Logger())
+	router.Use(gin.Recovery())
 
 	// ルーティング設定
 	routes.SetupRoutes(router, db, cfg)

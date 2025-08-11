@@ -44,7 +44,7 @@ applyTo: 'frontend/**'
 
 ### ディレクトリ構造
 ```
-src/
+frontend/
 ├── app/
 │   ├── core/                 # シングルトンサービス、ガード等
 │   │   ├── guards/

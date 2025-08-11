@@ -5,9 +5,9 @@
 	"workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
 
 	// 必要なセットアップは postCreateCommand で実施（Dockerfile 不要）
-	"postCreateCommand": "bash -lc 'set -euo pipefail && export DEBIAN_FRONTEND=noninteractive && sudo apt-get update && sudo apt-get install -y --no-install-recommends ca-certificates curl git build-essential pkg-config libssl-dev unzip && if [ ! -d \"$HOME/.nvm\" ]; then curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash; fi && export NVM_DIR=\"$HOME/.nvm\" && [ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && nvm install --lts && nvm use --lts && npm install -g @angular/cli json-server && cd /workspaces/${localWorkspaceFolderBasename} && go mod download'",
+	"postCreateCommand": "cd /workspaces/${localWorkspaceFolderBasename}/backend && go mod tidy && cd /workspaces/${localWorkspaceFolderBasename}/frontend && npm install",
 
-	"forwardPorts": [8080, 5432, 6379],
+	"forwardPorts": [4200, 8080, 5432, 6379],
 
 	"customizations": {
 		"vscode": {
